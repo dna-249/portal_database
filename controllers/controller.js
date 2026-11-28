@@ -69,7 +69,7 @@ const putOneStudent = async (req, res) => {
         let student;
 
         if (_id) {
-            student = await Portal.findByIdAndUpdate(_id, req.body, { new: true });
+            student = await Portal.findByIdAndUpdate({_id:_id}, req.body, { new: true });
         } else if (name) {
             student = await Portal.findOneAndUpdate({ studentName: name }, req.body, { new: true });
         }
@@ -180,8 +180,9 @@ await Portal.findByIdAndUpdate(
     }
 );
         }else if (headRemark || classTeacherRemark){
-            await Portal.findOneAndUpdate(id,{
-            $push:{
+            console.log(headRemark, classTeacherRemark);
+            await Portal.findOneAndUpdate({_id:id},{
+            $set:{
                 [`academicYears.0.${year}.${term}.headRemark`]: headRemark,
                 [`academicYears.0.${year}.${term}.classTeacherRemark`]: classTeacherRemark
             }
