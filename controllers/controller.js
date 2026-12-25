@@ -169,10 +169,7 @@ await Portal.findByIdAndUpdate(
         }
     },
     {
-        // 3. arrayFilters tells MongoDB to find the element in the academicYears array 
-        // where the "year" matches your variable (e.g., "2025")
-        new: true // Optional: returns the updated document instead of the old one
-    }
+       returnDocument: 'after' }
 );
         }else if (headRemark || classTeacherRemark){
             console.log(headRemark, classTeacherRemark);
