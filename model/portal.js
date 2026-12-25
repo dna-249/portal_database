@@ -26,11 +26,11 @@ const mongoose = require("mongoose")
     classTeacherRemark:{type:String},
    
     // Changed from arrays to simple strings:
-    weeks: { type: String },
-    terms: { type: String }, 
-    teacherComment: { type: String },
-    teacherName: { type: String }, 
-    teacherSign: { type: String },
+    weeks:[{weeks:{ type: String }}],
+    terms:[{terms:{ type: String }}], 
+    teacherComment:[{teacherComment:{ type: String }}],
+    teacherName:[{ teacherName: {type:String}}], 
+    teacherSign:[{ teacherSign: {type:String}}],
 
     mon:[{  date: {type:String}, tajweed: {type:String}, hifz: {type:String}, tajError: {type:String}, hifzError: {type:String}, toV: {type:String}, fromV: {type:String}, chapter: {type:String} }],
     tue:[{  date: {type:String}, tajweed: {type:String}, hifz: {type:String}, tajError: {type:String}, hifzError: {type:String}, toV: {type:String}, fromV: {type:String}, chapter: {type:String} }],

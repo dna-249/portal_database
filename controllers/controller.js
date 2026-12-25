@@ -132,7 +132,7 @@ const putPushStudent = async (req, res) => {
         } 
         // --- Daily Logs & Parent Info (Unchanged from previous logic) ---
         else if (parentDate || parentComment || parentName) {
-            await Portal.findByIdAndUpdate(id, {
+            await Portal.findByIdAndUpdate({ _id: id }, {
                 $push: {
                     parentName: { parentName },
                     parentComment: { parentComment },
@@ -156,20 +156,32 @@ const putPushStudent = async (req, res) => {
 // and you want to push that into the specific term of a specific year.
 
 await Portal.findByIdAndUpdate(
-    id, 
-    {
-    
-        $push: {
-            [`academicYears.0.${year}.${term}.${object}`]: { date, tajweed, hifz, tajError, hifzError, toV, fromV, chapter  },
-            [`academicYears.0.${year}.${term}.weeks`]: weeks,
-            [`academicYears.0.${year}.${term}.terms`]: terms,
-            [`academicYears.0.${year}.${term}.teacherComment`]: teacherComment,
-            [`academicYears.0.${year}.${term}.teacherName`]: teacherName,
-            [`academicYears.0.${year}.${term}.teacherSign`]: teacherSign
-        }
+  { _id: id },
+  {
+    $push: {
+      [`academicYears.0.${year}.${term}.${object}`]: {
+        date,
+        tajweed,
+        hifz,
+        tajError,
+        hifzError,
+        toV,
+        fromV,
+        chapter,
+      },
+      [`academicYears.0.${year}.${term}.weeks`]: weeks,
+      [`academicYears.0.${year}.${term}.terms`]: terms,
     },
-    {
-       returnDocument: 'after' }
+    $set: {
+      [`academicYears.0.${year}.${term}.teacherComment`]: {teacherComment} ?? "",
+      [`academicYears.0.${year}.${term}.teacherName`]: {teacherName} ?? "",
+      [`academicYears.0.${year}.${term}.teacherSign`]: {teacherSign} ?? "",
+    },
+  },
+  {
+    returnDocument: "after",
+    runValidators: true,
+  }
 );
         }else if (headRemark || classTeacherRemark){
             console.log(headRemark, classTeacherRemark);
