@@ -158,14 +158,9 @@ const putPushStudent = async (req, res) => {
 await Portal.findByIdAndUpdate(
     id, 
     {
-    //     // 1. $push is only for arrays (assuming the dynamic [object] is an array in your schema)
-    //     $push: {
-    //         [`academicYears.0.${year}.${term}.${object}`]: { 
-    //             date, tajweed, hifz, tajError, hifzError, toV, fromV, chapter 
-    //         }
-    //     },
-    //     // 2. $set is for updating standard string/number fields
+    
         $push: {
+            [`academicYears.0.${year}.${term}.${object}`]: { date, tajweed, hifz, tajError, hifzError, toV, fromV, chapter  },
             [`academicYears.0.${year}.${term}.weeks`]: weeks,
             [`academicYears.0.${year}.${term}.terms`]: terms,
             [`academicYears.0.${year}.${term}.teacherComment`]: teacherComment,
