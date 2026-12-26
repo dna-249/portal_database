@@ -69,9 +69,9 @@ const putOneStudent = async (req, res) => {
         let student;
 
         if (_id) {
-            student = await Portal.findByIdAndUpdate({_id:_id}, req.body, { new: true });
+            student = await Portal.findByIdAndUpdate({_id:_id}, req.body, { returnDocument:'after' });
         } else if (name) {
-            student = await Portal.findOneAndUpdate({ studentName: name }, req.body, { new: true });
+            student = await Portal.findOneAndUpdate({ studentName: name }, req.body, { returnDocument:'after' });
         }
 
         if (!student) {
@@ -93,7 +93,7 @@ const putPullStudent = async (req, res) => {
         const student = await Portal.findOneAndUpdate(
             { _id: _id },
             { $pull: { [object]: { _id: _id2 } } },
-            { new: true }
+            { returnDocument:'after' }
         );
         res.status(200).json(student);
     } catch (error) {
@@ -238,7 +238,7 @@ const putSetProgress = async (req, res) => {
                     [`academicYears.0.${year}.${term}.parentDate.${idx}`]: { parentDate }
                 }
             },
-            { new: true }
+            { returnDocument:'after' }
         );
         
         res.status(200).json(student);
@@ -264,7 +264,7 @@ const putSetStudent = async (req, res) => {
                 $set: { [`academicYears.0.${year}.${term}.${object}`]: { CA1, CA2, Ass, Exam}}
 
             },
-            { new: true }
+            { returnDocument:'after' }
         );
 
         if (!student) {
@@ -280,7 +280,7 @@ const putSetStudent = async (req, res) => {
                 [`academicYears.0.${year}.${term}.classTeacherRemark`]: classTeacherRemark}
 
             },
-            { new: true }
+            { returnDocument:'after' }
         );
 
         if (!student) {
