@@ -221,8 +221,8 @@ const putSetProgress = async (req, res) => {
             {
                 $set: {
                     [`academicYears.0.${year}.${term}.${object}.${idx}`]: { date, tajweed, hifz, tajError, hifzError, toV, fromV, chapter },
-                    [`academicYears.0.${year}.${term}.weeks.${idx}`]: { weeks },
-                    [`academicYears.0.${year}.${term}.terms.${idx}`]: { terms },
+                    // [`academicYears.0.${year}.${term}.weeks.${idx}`]: { weeks },
+                    // [`academicYears.0.${year}.${term}.terms.${idx}`]: { terms:terms },
                     [`academicYears.0.${year}.${term}.teacherComment.${idx}`]: { teacherComment },
                     [`academicYears.0.${year}.${term}.teacherName.${idx}`]: { teacherName },
                     [`academicYears.0.${year}.${term}.teacherSign.${idx}`]: { teacherSign },
@@ -238,7 +238,8 @@ const putSetProgress = async (req, res) => {
                     [`academicYears.0.${year}.${term}.parentDate.${idx}`]: { parentDate }
                 }
             },
-            { returnDocument:'after' }
+            { returnDocument: "after",
+    runValidators: true, }
         );
         
         res.status(200).json(student);
@@ -264,7 +265,8 @@ const putSetStudent = async (req, res) => {
                 $set: { [`academicYears.0.${year}.${term}.${object}`]: { CA1, CA2, Ass, Exam}}
 
             },
-            { returnDocument:'after' }
+            { returnDocument: "after",
+    runValidators: true, }
         );
 
         if (!student) {
@@ -280,7 +282,8 @@ const putSetStudent = async (req, res) => {
                 [`academicYears.0.${year}.${term}.classTeacherRemark`]: classTeacherRemark}
 
             },
-            { returnDocument:'after' }
+            { returnDocument: "after",
+    runValidators: true, }
         );
 
         if (!student) {
